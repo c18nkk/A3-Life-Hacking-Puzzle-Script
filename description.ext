@@ -1,0 +1,55 @@
+// hacking/description.ext
+class RscText;
+class RscPicture;
+class RscButton;
+
+class RscStructuredText;
+class RscControlsGroup;
+
+class HAC_UI_Background : RscText {
+    idc = 1000;
+    x = 0.20; y = 0.15;
+    w = 0.60; h = 0.70;
+    colorBackground[] = {0,0,0,0.8};
+};
+
+class HAC_UI_Timer : RscStructuredText {
+    idc = 1001;
+    x = 0.78; y = 0.18;
+    w = 0.18; h = 0.05;
+    sizeEx = 0.04;
+    text = "<t align='center'>00:00</t>";
+};
+
+class HAC_UI_Title : RscStructuredText {
+    idc = 1002;
+    x = 0.20; y = 0.11;
+    w = 0.60; h = 0.04;
+    sizeEx = 0.04;
+    text = "<t align='center'>FEDERAL RESERVE - SECURE TERMINAL</t>";
+};
+
+class HAC_UI_Button : RscButton {
+    idc = -1;
+    type = 1;
+    style = 2;
+    w = 0.12; h = 0.12;
+    sizeEx = 0.035;
+    colorBackground[] = {0.12,0.12,0.12,1};
+    color[] = {1,1,1,1};
+};
+
+class HAC_UI_Submit : RscButton {
+    idc = 1050;
+    text = "Abort Hack";
+    x = 0.78; y = 0.78;
+    w = 0.18; h = 0.06;
+    action = "['abort'] call compile preprocessFileLineNumbers 'hacking\fn_endHack.sqf'";
+};
+
+class HAC_HackingDialog {
+    idd = -1;
+    movingEnable = false;
+    onLoad = "uiNamespace setVariable ['HAC_DISPLAY', (_this select 0)];";
+    controls[] = {HAC_UI_Background, HAC_UI_Title, HAC_UI_Timer, HAC_UI_Submit};
+};
